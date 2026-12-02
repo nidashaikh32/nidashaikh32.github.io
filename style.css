@@ -410,3 +410,22 @@ header, main, footer { position: relative; z-index: 1; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+/* ===== PERFORMANCE PATCH (scroll lag fix) ===== */
+:root { --panel: rgba(12, 19, 42, 0.82); }
+
+.glass, .panel-inner, .site-header.scrolled, .nav-links {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.panel-inner {
+  background: linear-gradient(145deg, rgba(34,229,255,.12), rgba(139,92,246,.1) 60%, rgba(10,16,34,.92));
+}
+
+.site-header.scrolled { background: rgba(4, 6, 13, .92); }
+
+.w1, .ring-svg .core { filter: none; }
+
+.hero.is-offscreen *,
+.hero.is-offscreen *::before,
+.hero.is-offscreen *::after { animation-play-state: paused !important; }
