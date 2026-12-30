@@ -7,17 +7,14 @@
   <title>Nida Shaikh | Content Professional Portfolio</title>
   <meta name="description"
     content="Portfolio of Nida Shaikh – content professional focused on Islamic content research, verification, curation, technology and continuous learning.">
-  <meta name="theme-color" content="#F5EFE6">
-  <!-- Favicon -->
+  <meta name="theme-color" content="#04060d">
+  <!-- Tiny inline favicon (no extra file needed) -->
   <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5EFE6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%236B1E2E' stroke-width='2.5'/%3E%3C/svg%3E">
-
-  <!-- Styling (this line is required) -->
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304060d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2322e5ff' stroke-width='2.5'/%3E%3C/svg%3E">
+  <!-- All styling lives in style.css -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- Interactivity -->
+  <!-- All interactivity lives in script.js ("defer" = run after the page has loaded) -->
   <script src="script.js" defer></script>
-
   <style>
     .company-logo {
       width: 48px;
@@ -29,22 +26,27 @@
       vertical-align: middle;
     }
   </style>
+
 </head>
 
 <body>
 
-  <!-- Shared SVG gradients for the hero artwork. Not visible on the page. -->
+  <!-- Shared SVG gradients, reused by the artwork below. Not visible on the page. -->
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
     <defs>
       <linearGradient id="g-main" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#6B1E2E" />
-        <stop offset="55%" stop-color="#8C1F33" />
-        <stop offset="100%" stop-color="#8C8C8C" />
+        <stop offset="0%" stop-color="#22e5ff" />
+        <stop offset="55%" stop-color="#4f8cff" />
+        <stop offset="100%" stop-color="#8b5cf6" />
+      </linearGradient>
+      <linearGradient id="g-soft" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#22e5ff" stop-opacity=".9" />
+        <stop offset="100%" stop-color="#8b5cf6" stop-opacity=".9" />
       </linearGradient>
     </defs>
   </svg>
 
-  <!-- Background canvas (hidden in CSS) -->
+  <!-- Animated network background is drawn here by script.js -->
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -57,6 +59,7 @@
         <span class="brand-name">Nida Shaikh</span>
       </a>
 
+      <!-- Hamburger button (only visible on smaller screens) -->
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -75,11 +78,12 @@
 
   <main id="main">
 
-    <!-- ===================== HERO ===================== -->
+    <!-- ===================== A. HERO ===================== -->
     <section class="hero" id="home">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
 
+        <!-- Left: text -->
         <div class="hero-text">
           <p class="eyebrow">Content Professional · Islamic Content Research</p>
           <p class="hero-name">Nida Shaikh</p>
@@ -95,19 +99,20 @@
           <div class="hero-actions">
             <a href="#experience" class="btn btn-primary">Explore My Work</a>
             <a href="#about" class="btn btn-ghost">About Me</a>
-            <a href="resume.pdf" download="Nida-Shaikh-Resume.pdf" class="btn btn-ghost">Download Resume</a>
           </div>
         </div>
 
-        <!-- Hero artwork (pure HTML/CSS/SVG) -->
+        <!-- Right: holographic interface artwork (pure HTML/CSS/SVG, no image files) -->
         <div class="hero-visual" id="holo" aria-hidden="true">
 
+          <!-- Light trails behind the panels -->
           <svg class="holo-trails" viewBox="0 0 600 520" preserveAspectRatio="none">
             <path d="M0 430 C 140 360, 220 470, 360 380 S 560 300, 600 330" />
             <path d="M0 120 C 120 180, 240 60, 380 130 S 540 200, 600 150" />
             <path d="M60 520 C 100 400, 200 300, 300 260" />
           </svg>
 
+          <!-- Panel 1: main screen with waveform -->
           <div class="panel p-main" style="--d:14">
             <div class="panel-inner">
               <div class="panel-bar"><i></i><i></i><i></i><span>verify.source</span></div>
@@ -115,9 +120,9 @@
                 <path class="wave w1"
                   d="M0 80 C 40 20, 80 20, 120 80 S 200 140, 240 80 S 320 20, 360 80 S 390 110, 400 90" />
                 <path class="wave w2" d="M0 90 C 50 50, 90 130, 140 90 S 230 40, 280 90 S 360 130, 400 70" />
-                <circle cx="120" cy="80" r="4" fill="#6B1E2E" />
-                <circle cx="240" cy="80" r="4" fill="#8C8C8C" />
-                <circle cx="360" cy="80" r="4" fill="#6B1E2E" />
+                <circle cx="120" cy="80" r="4" fill="#22e5ff" />
+                <circle cx="240" cy="80" r="4" fill="#8b5cf6" />
+                <circle cx="360" cy="80" r="4" fill="#22e5ff" />
               </svg>
               <div class="panel-rows">
                 <span class="row r-lg"></span>
@@ -127,6 +132,7 @@
             </div>
           </div>
 
+          <!-- Panel 2: connected nodes -->
           <div class="panel p-nodes" style="--d:24">
             <div class="panel-inner">
               <div class="panel-bar"><i></i><i></i><i></i><span>cross.ref</span></div>
@@ -151,6 +157,7 @@
             </div>
           </div>
 
+          <!-- Panel 3: progress lines -->
           <div class="panel p-bars" style="--d:10">
             <div class="panel-inner">
               <div class="panel-bar"><i></i><i></i><i></i><span>curate.list</span></div>
@@ -163,6 +170,7 @@
             </div>
           </div>
 
+          <!-- Panel 4: radar rings -->
           <div class="panel p-ring" style="--d:19">
             <div class="panel-inner">
               <svg viewBox="0 0 120 120" class="ring-svg">
@@ -178,7 +186,7 @@
       </div>
     </section>
 
-    <!-- ===================== ABOUT ===================== -->
+    <!-- ===================== B. ABOUT ===================== -->
     <section class="section" id="about">
       <div class="container">
         <header class="section-head reveal">
@@ -220,7 +228,7 @@
       </div>
     </section>
 
-    <!-- ===================== EXPERIENCE ===================== -->
+    <!-- ===================== C. EXPERIENCE ===================== -->
     <section class="section" id="experience">
       <div class="container">
         <header class="section-head reveal">
@@ -234,7 +242,7 @@
             <div class="glass tl-card">
               <div class="tl-head">
                 <div>
-                  <h3><img src="4Ummah.jpg.jpg" alt="4Ummah logo" class="company-logo">4Ummah</h3>
+                  <h3><img src="4Ummah.jpg" alt="4Ummah logo" class="company-logo">4Ummah</h3>
                   <p class="role">Social Media &amp; Community Co-ordinator</p>
                 </div>
                 <span class="chip-date">December 2026 – Present</span>
@@ -250,7 +258,7 @@
             <div class="glass tl-card">
               <div class="tl-head">
                 <div>
-                  <h3><img src="nasheedio.jpg.jpg" alt="Nasheedio logo" class="company-logo">Nasheedio</h3>
+                  <h3><img src="nasheedio.jpg" alt="Nasheedio logo" class="company-logo">Nasheedio</h3>
                   <p class="role">Content Manager Intern</p>
                 </div>
                 <span class="chip-date">August 2026 – November 2026</span>
@@ -261,8 +269,10 @@
                 <li>Admin panel uploads and metadata management.</li>
                 <li>Creator-content records and curation sheets.</li>
                 <li>App testing and reporting user-experience issues.</li>
-                <li>Researched AI tools, selected the most suitable one, and produced audio content for the platform.</li>
-                <li>Prompted AI to write scripts and lyrics based on Islamic principles, then reviewed the output.</li>
+                <li>Researched AI tools, selected the most suitable one, and produced audio content for the platform.
+                </li>
+                <li>Prompted AI to write scripts and lyrics based on Islamic principles, then reviewed the output.
+                </li>
               </ul>
             </div>
           </article>
@@ -271,7 +281,7 @@
             <div class="glass tl-card">
               <div class="tl-head">
                 <div>
-                  <h3><img src="hoo_kedinart.jpg.jpg" alt="hoo_kedinart logo" class="company-logo">@hoo_kedinart</h3>
+                  <h3><img src="hoo_kedinart.jpg" alt="hoo_kedinart logo" class="company-logo">@hoo_kedinart</h3>
                   <p class="role">Business Partner &amp; Social Media Manager</p>
                 </div>
                 <span class="chip-date">September 2025 – November 2026</span>
@@ -289,7 +299,7 @@
             <div class="glass tl-card">
               <div class="tl-head">
                 <div>
-                  <h3><img src="urbanpro.jpg.jpg" alt="UrbanPro logo" class="company-logo">UrbanPro</h3>
+                  <h3><img src="urbanpro.jpg" alt="UrbanPro logo" class="company-logo">UrbanPro</h3>
                   <p class="role">Online Tutor</p>
                 </div>
                 <span class="chip-date">January 2026 – June 2026</span>
@@ -305,7 +315,8 @@
             <div class="glass tl-card">
               <div class="tl-head">
                 <div>
-                  <h3><img src="islamia.jpg.jpg" alt="Islamia Karimia Girls School logo" class="company-logo">Islamia Karimia Girls School</h3>
+                  <h3><img src="islamia.jpg" alt="Islamia Karimia Girls School logo" class="company-logo">Islamia
+                    Karimia Girls School</h3>
                   <p class="role">Science &amp; English Teacher</p>
                 </div>
                 <span class="chip-date">1 year</span>
@@ -321,7 +332,7 @@
       </div>
     </section>
 
-    <!-- ===================== SKILLS ===================== -->
+    <!-- ===================== D. SKILLS ===================== -->
     <section class="section" id="skills">
       <div class="container">
         <header class="section-head reveal">
@@ -366,7 +377,7 @@
       </div>
     </section>
 
-    <!-- ===================== EDUCATION ===================== -->
+    <!-- ===================== F. EDUCATION ===================== -->
     <section class="section" id="education">
       <div class="container">
         <header class="section-head reveal">
@@ -389,7 +400,7 @@
       </div>
     </section>
 
-    <!-- ===================== CERTIFICATIONS ===================== -->
+    <!-- ===================== G. CERTIFICATIONS ===================== -->
     <section class="section" id="certifications">
       <div class="container">
         <header class="section-head reveal">
@@ -405,23 +416,20 @@
           <article class="glass info-card cert reveal">
             <h3>AI Tools &amp; Claude Workshop</h3>
             <p>Be10x</p>
-            <a href="be10X-Certificate.pdf" target="_blank">View Certificate</a>
           </article>
           <article class="glass info-card cert reveal">
             <h3>Prompt Engineering</h3>
             <p>LetsUpgrade</p>
-            <a href="PromptEngineering.pdf" target="_blank">View Certificate</a>
           </article>
           <article class="glass info-card cert reveal">
             <h3>Professional Networking for Career Growth</h3>
             <p>HP LIFE</p>
-            <a href="cert-hplife.pdf" target="_blank">View Certificate</a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== LEARNING JOURNEY ===================== -->
+    <!-- ===================== H. LEARNING JOURNEY ===================== -->
     <section class="section" id="learning">
       <div class="container">
         <header class="section-head reveal">
@@ -484,7 +492,7 @@
       </div>
     </section>
 
-    <!-- ===================== CONTACT ===================== -->
+    <!-- ===================== I. CONTACT ===================== -->
     <section class="section" id="contact">
       <div class="container">
         <header class="section-head reveal">
@@ -496,6 +504,7 @@
         </header>
 
         <div class="contact-grid reveal">
+
           <a class="glass contact-card" href="mailto:nida.shaikh132006@gmail.com">
             <span class="card-label">Email</span>
             <span class="contact-value">nida.shaikh132006@gmail.com</span>
@@ -509,6 +518,7 @@
         </div>
 
         <div class="contact-cta reveal">
+
           <a href="mailto:nida.shaikh132006@gmail.com" class="btn btn-primary">Send an Email</a>
         </div>
       </div>
@@ -516,7 +526,7 @@
 
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
+  <!-- ===================== J. FOOTER ===================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year">2026</span> Nida Shaikh</p>
