@@ -10,15 +10,14 @@
 
 /* ---------- 1. VARIABLES & RESET ---------- */
 :root {
-  /* Colours - maroon, cream, grey theme */
-  --bg: #F5EFE6;          /* warm cream background */
-  --bg-2: #EDE4D6;        /* slightly darker cream */
+  --bg: #F5EFE6;
+  --bg-2: #EDE4D6;
   --panel: rgba(255, 255, 255, 0.6);
-  --cyan: #6B1E2E;        /* deep maroon (primary accent) */
-  --blue: #8C1F33;        /* lighter maroon */
-  --violet: #8C8C8C;      /* soft grey */
-  --text: #2B2B2B;        /* dark text for readability */
-  --muted: #6E6E6E;       /* grey text */
+  --cyan: #6B1E2E;
+  --blue: #8C1F33;
+  --violet: #8C8C8C;
+  --text: #2B2B2B;
+  --muted: #6E6E6E;
   --line: rgba(107, 30, 46, 0.2);
   --grad: linear-gradient(120deg, var(--cyan), var(--blue) 50%, var(--violet));
 
@@ -28,10 +27,8 @@
   --mono: ui-monospace, "SF Mono", Consolas, "Courier New", monospace;
 }
 
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* A SOLID cream colour sits behind everything, so the page can never fall back to white */
 html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); background-color: var(--bg); }
 
 body {
@@ -68,8 +65,7 @@ header, main, footer { position: relative; z-index: 1; }
 
 /* ---------- 2. LAYOUT HELPERS ---------- */
 .container { width: min(1140px, 100% - 40px); margin-inline: auto; }
-.section { padding: clamp(40px, 5vw, 64px) 0; }
-.section { position: relative; }
+.section { position: relative; padding: clamp(40px, 5vw, 64px) 0; }
 
 /* Digital divider line */
 .section::before {
@@ -211,7 +207,7 @@ header, main, footer { position: relative; z-index: 1; }
 }
 .panel-inner {
   height: 100%; padding: 14px; border-radius: 14px;
-  background: linear-gradient(145deg, rgba(107, 30, 46, .1), rgba(140, 140, 140, .1) 60%, rgba(255, 255, 255, .75));
+  background: linear-gradient(145deg, rgba(107, 30, 46, .08), rgba(140, 140, 140, .08) 60%, rgba(255, 255, 255, .85));
   border: 1px solid rgba(107, 30, 46, .4);
   box-shadow: 0 0 30px rgba(107, 30, 46, .12), inset 0 0 24px rgba(140, 31, 51, .08);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
