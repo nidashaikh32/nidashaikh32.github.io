@@ -100,7 +100,8 @@
   const ctx = canvas.getContext('2d');
   let w, h, dots = [], rafId = null;
 
-  const COLORS = ['34,229,255', '139,92,246', '79,140,255']; // cyan, violet, blue
+  // Maroon, deep red and grey (matches the site palette)
+  const COLORS = ['107,30,46', '140,31,51', '140,140,140'];
   const LINK_DISTANCE = 130;
 
   function resize() {
@@ -179,21 +180,22 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { resize(); if (reduceMotion) draw(); }, 200);
   });
-   // ===== PERFORMANCE PATCH =====
-(() => {
-  // Hero screen se bahar ho to uski animations pause
-  const hero = document.getElementById('home');
-  if (hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      hero.classList.toggle('is-offscreen', !e.isIntersecting);
-    }).observe(hero);
-  }
 
-  // Reveal ke baad stagger delay hata do, taaki hover slow na lage
-  document.querySelectorAll('.reveal').forEach(el => {
-    el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
-  });
-})();
+  // ===== PERFORMANCE PATCH =====
+  (() => {
+    // Hero screen se bahar ho to uski animations pause
+    const hero = document.getElementById('home');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        hero.classList.toggle('is-offscreen', !e.isIntersecting);
+      }).observe(hero);
+    }
+
+    // Reveal ke baad stagger delay hata do, taaki hover slow na lage
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.addEventListener('transitionend', () => { el.style.transitionDelay = ''; }, { once: true });
+    });
+  })();
 
   /* ---------- 7. FOOTER YEAR ---------- */
   const year = document.getElementById('year');
