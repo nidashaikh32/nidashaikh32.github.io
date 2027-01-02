@@ -358,3 +358,9 @@ h1{font:600 clamp(3rem,7vw,5.6rem)/1 var(--serif)}
 /* Focus areas, email and LinkedIn keep their boxes */
 .glass.focus-card,.glass.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 10px 40px rgba(60,20,30,.12);padding:28px}
 .contact-cta{text-align:center}
+/* LinkedIn and email icons in the hero; slim contact rows below */
+.social{display:flex;gap:14px;margin-top:18px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold)}
+.social svg{width:21px;height:21px}
+.glass.contact-card{background:none;border:0;box-shadow:none;border-radius:0;padding:0}
+@media(max-width:700px){.social{justify-content:center}.contact-grid{gap:14px}.contact-value{font-size:1rem}}
